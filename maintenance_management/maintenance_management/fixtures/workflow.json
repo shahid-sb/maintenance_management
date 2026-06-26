@@ -1,0 +1,118 @@
+[
+  {
+    "doctype": "Workflow",
+    "name": "Maintenance Request Workflow",
+    "document_type": "Maintenance Request",
+    "is_active": 1,
+    "workflow_state_field": "status",
+    "states": [
+      {
+        "state": "Draft",
+        "style": "Danger",
+        "doc_status": "0",
+        "allow_edit": "Maintenance User"
+      },
+      {
+        "state": "Assigned",
+        "style": "Primary",
+        "doc_status": "0",
+        "allow_edit": "Maintenance Manager"
+      },
+      {
+        "state": "In Progress",
+        "style": "Warning",
+        "doc_status": "0",
+        "allow_edit": "Maintenance User"
+      },
+      {
+        "state": "Awaiting Approval",
+        "style": "Warning",
+        "doc_status": "0",
+        "allow_edit": "Maintenance Manager"
+      },
+      {
+        "state": "Completed",
+        "style": "Info",
+        "doc_status": "0",
+        "allow_edit": "Maintenance User"
+      },
+      {
+        "state": "Signed Off",
+        "style": "Success",
+        "doc_status": "0",
+        "allow_edit": "Maintenance Manager"
+      },
+      {
+        "state": "Billed",
+        "style": "Green",
+        "doc_status": "0",
+        "allow_edit": "Maintenance Manager"
+      },
+      {
+        "state": "Cancelled",
+        "style": "Inverse",
+        "doc_status": "0",
+        "allow_edit": "Maintenance Manager"
+      }
+    ],
+    "transitions": [
+      {
+        "state": "Draft",
+        "action": "Assign",
+        "next_state": "Assigned",
+        "allowed": "Maintenance Manager",
+        "condition": "doc.technician"
+      },
+      {
+        "state": "Assigned",
+        "action": "Start Work",
+        "next_state": "In Progress",
+        "allowed": "Maintenance User"
+      },
+      {
+        "state": "In Progress",
+        "action": "Request Approval",
+        "next_state": "Awaiting Approval",
+        "allowed": "Maintenance User",
+        "condition": "doc.requires_approval and not doc.parts_approved"
+      },
+      {
+        "state": "Awaiting Approval",
+        "action": "Approve Parts",
+        "next_state": "In Progress",
+        "allowed": "Maintenance Manager"
+      },
+      {
+        "state": "In Progress",
+        "action": "Complete",
+        "next_state": "Completed",
+        "allowed": "Maintenance User",
+        "condition": "doc.work_done and doc.hours_spent"
+      },
+      {
+        "state": "Completed",
+        "action": "Sign Off",
+        "next_state": "Signed Off",
+        "allowed": "Maintenance Manager"
+      },
+      {
+        "state": "Signed Off",
+        "action": "Create Invoice",
+        "next_state": "Billed",
+        "allowed": "Maintenance Manager"
+      },
+      {
+        "state": "Draft",
+        "action": "Cancel",
+        "next_state": "Cancelled",
+        "allowed": "Maintenance Manager"
+      },
+      {
+        "state": "Assigned",
+        "action": "Cancel",
+        "next_state": "Cancelled",
+        "allowed": "Maintenance Manager"
+      }
+    ]
+  }
+]
