@@ -5,10 +5,21 @@ app_description = "Maintenance request management for facilities/equipment compa
 app_email = "shahidkaleem@example.com"
 app_license = "mit"
 
-# Apps
-# ------------------
+required_apps = ["frappe", "erpnext"]
 
-# required_apps = []
+fixtures = [
+	{
+		"doctype": "Workflow",
+		"filters": [["name", "=", "Maintenance Request Workflow"]],
+	},
+	{
+		"doctype": "Custom DocPerm",
+		"filters": [
+			["parent", "=", "Employee"],
+			["role", "in", ["Maintenance Manager", "Maintenance User"]],
+		],
+	},
+]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
